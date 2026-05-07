@@ -1,0 +1,81 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: system-ui;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+
+  display: grid;
+  place-content: center;
+}
+
+button {
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+@property --clr-1 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgb(7, 7, 102);
+}
+
+@property --clr-2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: purple;
+}
+
+@property --glow-deg {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: -90deg;
+}
+
+.glowing-border-btn {
+  --gradient-glow: var(--clr-1), var(--clr-2), var(--clr-1);
+  padding: 2em 4em;
+
+  border: 3px solid transparent;
+  border-radius: 100vw;
+  background: linear-gradient(Canvas 0 0) padding-box,
+    conic-gradient(from var(--glow-deg), var(--gradient-glow)) border-box;
+  position: relative;
+  isolation: isolate;
+
+  animation: glow 4s infinite linear;
+}
+
+.glowing-border-btn::before,
+.glowing-border-btn::after {
+  content: "";
+  position: absolute;
+  border-radius: inherit;
+}
+
+.glowing-border-btn::before {
+  background: Canvas;
+  inset: 0;
+  z-index: -1;
+  filter: blur(var(--glow-size, 0.5rem));
+}
+
+.glowing-border-btn::after {
+  z-index: -2;
+  inset: -1rem;
+  background: conic-gradient(from -90deg, var(--gradient-glow)) border-box;
+  filter: blur(var(--glow-size, 0.5rem));
+  opacity: var(--glow-intesity, 0.15);
+}
+
+@keyframes glow {
+  100% {
+    --glow-deg: 270deg;
+  }
+}
