@@ -23,13 +23,43 @@ button {
 @property --clr-1 {
   syntax: "<color>";
   inherits: true;
-  initial-value: rgb(7, 7, 102);
+  initial-value: red;
 }
 
 @property --clr-2 {
   syntax: "<color>";
   inherits: true;
-  initial-value: purple;
+  initial-value: orange;
+}
+
+@property --clr-3 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: yellow;
+}
+
+@property --clr-4 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: green;
+}
+
+@property --clr-5 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: blue;
+}
+
+@property --clr-6 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: indigo;
+}
+
+@property --clr-7 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: violet;
 }
 
 @property --glow-deg {
@@ -39,12 +69,15 @@ button {
 }
 
 .glowing-border-btn {
-  --gradient-glow: var(--clr-1), var(--clr-2), var(--clr-1);
+  --gradient-glow:
+    var(--clr-1), var(--clr-2), var(--clr-3), var(--clr-4), var(--clr-5),
+    var(--clr-6), var(--clr-7), var(--clr-1);
   padding: 2em 4em;
 
   border: 3px solid transparent;
   border-radius: 100vw;
-  background: linear-gradient(Canvas 0 0) padding-box,
+  background:
+    linear-gradient(Canvas 0 0) padding-box,
     conic-gradient(from var(--glow-deg), var(--gradient-glow)) border-box;
   position: relative;
   isolation: isolate;
